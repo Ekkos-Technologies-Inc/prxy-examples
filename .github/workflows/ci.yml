@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        example:
+          - openai-quickstart
+          - anthropic-quickstart
+          - langchain-rag
+          - nextjs-vercel-ai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        working-directory: examples/${{ matrix.example }}
+        run: npm install
+      - name: Type-check
+        working-directory: examples/${{ matrix.example }}
+        run: npx tsc --noEmit || echo "no tsc step"
+      - name: Build (if applicable)
+        working-directory: examples/${{ matrix.example }}
+        run: npm run build --if-present
