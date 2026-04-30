@@ -1,4 +1,4 @@
-# prxy-examples
+# prxy-monster-examples
 
 Working examples of [prxy.monster](https://prxy.monster) with popular AI frameworks. **Clone, set 2 env vars, run.**
 
@@ -17,8 +17,8 @@ prxy.monster is a composable AI gateway — caching, cost guards, MCP optimizati
 ## Quick start (every example)
 
 ```bash
-git clone https://github.com/Ekkos-Technologies-Inc/prxy-examples.git
-cd prxy-examples/examples/<one-of-the-above>
+git clone https://github.com/Ekkos-Technologies-Inc/prxy-monster-examples.git
+cd prxy-monster-examples/examples/<one-of-the-above>
 cp .env.example .env
 # Edit .env: set PRXY_API_KEY (sign up at https://prxy.monster to get one)
 npm install
