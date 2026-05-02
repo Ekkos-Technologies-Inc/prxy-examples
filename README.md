@@ -1,6 +1,6 @@
 # prxy-monster-examples
 
-Working examples of [prxy.monster](https://prxy.monster) with popular AI frameworks. **Clone, set 2 env vars, run.**
+Working examples of [prxy.monster](https://prxy.monster) with popular AI frameworks. **Clone, set the PRXY key, run.**
 
 prxy.monster is a composable AI gateway — caching, cost guards, MCP optimization, infinite context, and learned patterns for any LLM call. Every example here shows the actual integration (usually a one-line change) end-to-end.
 
@@ -11,10 +11,11 @@ prxy.monster is a composable AI gateway — caching, cost guards, MCP optimizati
 | [nextjs-vercel-ai](examples/nextjs-vercel-ai) | A streaming chat UI on Next.js 15 | Next.js 15 + Vercel AI SDK + @ai-sdk/anthropic |
 | [langchain-rag](examples/langchain-rag) | RAG pipeline that benefits from semantic-cache hits | LangChain JS + ChatAnthropic + a tiny in-memory store |
 | [claude-code-setup](examples/claude-code-setup) | Drop-in `.env` + walkthrough for Claude Code users | Claude Code |
+| [openclaw-setup](examples/openclaw-setup) | Copy-paste JSON5 provider config for OpenClaw | OpenClaw |
 | [openai-quickstart](examples/openai-quickstart) | Smallest possible Node script using the OpenAI SDK | Node + openai |
 | [anthropic-quickstart](examples/anthropic-quickstart) | Smallest possible Node script using the Anthropic SDK | Node + @anthropic-ai/sdk |
 
-## Quick start (every example)
+## Quick start (app examples)
 
 ```bash
 git clone https://github.com/Ekkos-Technologies-Inc/prxy-monster-examples.git
@@ -24,6 +25,9 @@ cp .env.example .env
 npm install
 npm run dev    # or `npm start` — the example's README says which
 ```
+
+Tool setup examples such as `claude-code-setup` and `openclaw-setup` do not
+install packages. Their README files are the full setup.
 
 Every example is **MIT-licensed**, **50-100 lines of code**, and **uses the same `PRXY_API_KEY` env var**. The point is "this works" — not "production-grade reference architecture."
 
@@ -38,7 +42,7 @@ The pattern is the same everywhere:
 | **Vercel AI SDK** | Same env vars as the underlying provider — zero code change |
 | **LangChain** | `clientOptions.baseURL` (JS) / `anthropic_api_url` (Python) |
 | **LlamaIndex** | `additionalSessionOptions.baseURL` (TS) / `api_base` (Python) |
-| **Claude Code, Aider, Cline, Cursor, Continue.dev** | One env var or one settings field |
+| **Claude Code, OpenClaw, Aider, Cline, Cursor, Continue.dev** | One env var, one settings field, or one config block |
 
 Full guides for every framework: **[docs.prxy.monster/integrations](https://docs.prxy.monster/integrations)**
 

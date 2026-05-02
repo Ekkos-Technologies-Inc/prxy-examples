@@ -1,0 +1,42 @@
+{
+  // ~/.openclaw/openclaw.json
+  //
+  // If you already have OpenClaw channels, skills, or agents configured,
+  // merge the prxy provider block into your existing file instead of replacing it.
+  env: {
+    PRXY_API_KEY: "prxy_live_xxxxxxxxxxxxxxxxxxxxxxxx",
+  },
+  agents: {
+    defaults: {
+      model: { primary: "prxy/claude-sonnet-4-6" },
+    },
+  },
+  models: {
+    mode: "merge",
+    providers: {
+      prxy: {
+        baseUrl: "https://api.prxy.monster/v1",
+        apiKey: "${PRXY_API_KEY}",
+        api: "openai-completions",
+        models: [
+          {
+            id: "claude-sonnet-4-6",
+            name: "Claude Sonnet via PRXY",
+            input: ["text"],
+            reasoning: true,
+            contextWindow: 200000,
+            maxTokens: 8192,
+          },
+          {
+            id: "gpt-4o",
+            name: "GPT-4o via PRXY",
+            input: ["text", "image"],
+            reasoning: false,
+            contextWindow: 128000,
+            maxTokens: 4096,
+          },
+        ],
+      },
+    },
+  },
+}
