@@ -14,6 +14,7 @@ prxy.monster is a composable AI gateway — caching, cost guards, MCP optimizati
 | [openclaw-setup](examples/openclaw-setup) | Copy-paste JSON5 provider config for OpenClaw | OpenClaw |
 | [openai-quickstart](examples/openai-quickstart) | Smallest possible Node script using the OpenAI SDK | Node + openai |
 | [anthropic-quickstart](examples/anthropic-quickstart) | Smallest possible Node script using the Anthropic SDK | Node + @anthropic-ai/sdk |
+| [steel-research-agent](examples/steel-research-agent) | Live-web research via Steel scrape + PRXY crushers | Node + Anthropic SDK + steel-browser pipeline |
 
 ## Quick start (app examples)
 
